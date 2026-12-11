@@ -1,0 +1,42 @@
+async (page) => {
+  const checks=[],check=(ok,name)=>{if(!ok)throw new Error(name);checks.push(name);};
+  page.setDefaultTimeout(20000);
+  await page.goto('http://127.0.0.1:8787/examples/index.html#video-library');
+  await page.reload();
+  const localErrors=[];page.on('pageerror',e=>localErrors.push(e.message));
+  await page.locator('#video-keywords').fill('盲道');
+  await page.locator('#video-min-likes').selectOption('0');
+  await page.locator('#video-sort').selectOption('relative');
+  await page.locator('#video-promising').uncheck();
+  await page.locator('[name="video-platform"][value="channels"]').uncheck();
+  await page.locator('[name="video-platform"][value="xiaohongshu"]').uncheck();
+  await page.locator('#video-search').click();
+  await page.waitForFunction(()=>!document.getElementById('video-search').disabled,null,{timeout:150000});
+  check(await page.locator('.video-play-card').count()>0,'真实搜索取得可内嵌播放的抖音作品');
+  check((await page.locator('.video-candidate').first().innerText()).includes('已核对作品热度'),'公开作品热度已自动核对');
+  const contents=await page.locator('.video-candidate').allTextContents();const ratios=contents.map(text=>text.match(/赞粉初筛比值：(\d+(?:\.\d+)?)%/)?.[1]).filter(Boolean).map(Number);
+  check(ratios.length>0&&ratios.every((ratio,index)=>!index||ratio<=ratios[index-1]),'真实粉丝和作品赞已归一化并按初筛比值降序');
+  check(contents.every(text=>text.includes('完整分待补')),'未公开播放量不会产生虚假完整分');
+  await page.locator('.video-play-card').first().click();
+  const iframe=page.locator('#video-player iframe');await iframe.waitFor();
+  check((await iframe.getAttribute('src')).startsWith('https://open.douyin.com/player/video?vid='),'播放使用平台原播放器');
+  const frame=await iframe.contentFrame();
+  await frame.locator('video').waitFor({state:'attached',timeout:35000});
+  await frame.locator('video').evaluate(v=>v.play());
+  const before=await frame.locator('video').evaluate(v=>v.currentTime);
+  await frame.locator('video').evaluate(v=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>{v.removeEventListener('timeupdate',test);reject(Error('播放时间未推进'));},12000);const start=v.currentTime;function test(){if(v.currentTime>start+1){clearTimeout(timer);v.removeEventListener('timeupdate',test);resolve();}}v.addEventListener('timeupdate',test);}));
+  const media=await frame.locator('video').evaluate(v=>({currentTime:v.currentTime,duration:v.duration,width:v.videoWidth,readyState:v.readyState,paused:v.paused}));
+  check(media.currentTime>before&&media.width>0&&media.readyState>=2,'真实视频已解码并播放，进度推进超过1秒');
+  for(const width of [375,768,1440]){await page.setViewportSize({width,height:900});check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+'播放器无横向溢出');}
+  await page.setViewportSize({width:1440,height:1000});await page.locator('#video-watch').scrollIntoViewIfNeeded();await page.screenshot({path:'output/playwright/workbench-real-video.png'});
+  await page.setViewportSize({width:375,height:900});await page.locator('#video-watch-title').scrollIntoViewIfNeeded();await frame.locator('video').evaluate(v=>new Promise(resolve=>{if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(()=>resolve());else requestAnimationFrame(()=>resolve());}));await page.screenshot({path:'output/playwright/workbench-real-video-mobile.png'});
+  await page.locator('#video-watch-close').click();check(await iframe.count()===0,'关闭销毁播放器并停止媒体');
+  check(await page.locator('.video-play-card').first().evaluate(el=>el===document.activeElement),'关闭后焦点回到播放按钮');
+  await page.locator('.video-play-card').first().click();
+  await page.getByRole('link',{name:'拍摄准备',exact:true}).click();
+  check(await page.locator('#video-player iframe').count()===0 && !await page.locator('#video-watch').isVisible(),'离开视频区销毁播放器并停止媒体');
+  await page.goBack();
+  check(await page.locator('#video-library').isVisible() && await page.locator('#video-player iframe').count()===0,'返回视频区不擅自恢复播放');
+  check(localErrors.length===0,'工作台无脚本异常');
+  return {passed:checks.length,media,checks};
+}

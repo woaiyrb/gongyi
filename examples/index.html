@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN" data-ui-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>北京杨帆基金会 · 内容生产工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="reference.css">
+  <link rel="stylesheet" href="shooting.css">
+  <script src="plan-schema.js" defer></script>
+  <script src="shooting-data.js" defer></script>
+  <script src="shooting.js" defer></script>
+  <script src="document-import.js" defer></script>
+  <script src="video-score.js" defer></script>
+  <script src="video-library.js" defer></script>
+  <script src="reference.js" defer></script>
+  <script src="writing.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M18 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 10v4m0 2.5v.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 2-2 4 4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 5h14M5 12h10M5 19h7"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M5 13v4m4 3v-7m4 4v-9m4 9V6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 11-11-3-3L5 16l-1 4Z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="北京杨帆基金会，返回页面开头">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span>北京杨帆基金会 <span class="brand-divider">/</span> <span class="brand-sub">内容生产工作台</span></span>
+    </a>
+    <nav aria-label="本页导航"><a href="#video-library">搜视频</a><a href="#shooting">拍摄准备</a><a href="#workflow">文稿创作</a><a href="#shooting-help">使用说明</a><a href="#settings">设置</a></nav>
+    <span class="local-label">本地参考样板</span>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" data-view-panel="home" aria-labelledby="hero-title">
+      <picture class="hero-photo">
+        <img src="assets/foundation-home-1800.webp" srcset="assets/foundation-home-900.webp 900w, assets/foundation-home-1800.webp 1800w" sizes="100vw" width="1800" height="1200" fetchpriority="high" alt="室内，一个孩子笑着举起手中的盒子，身旁放着书包">
+      </picture>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="small-line"></span> 北京杨帆基金会 · 内容生产工作台</p>
+          <h1 id="hero-title">先走近一个人，<br>再拍下他的<span class="accent-text">故事。</span></h1>
+          <p class="hero-description">把脱敏资料变成自然的互动和清楚的拍摄清单，<br class="desktop-break">帮助志愿者拍到有个性、有用的真实素材。</p>
+          <a class="button primary" href="#shooting">准备一次拍摄 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="hero-footnote">助学、助老、助残与更多公益项目 · 现场清单 · 本机续写</p>
+        </div>
+      </div>
+      <p class="photo-credit">首页照片 · 用户提供</p>
+    </section>
+
+    <div class="content-shell">
+      <section id="video-library" data-view-panel="video" class="shooting-section" aria-labelledby="video-title">
+        <div class="section-header"><div><h2 id="video-title">搜视频，直接看</h2><p>输入关键词，找到作品后在这里播放，边看边学开头、镜头和节奏。</p></div></div>
+        <div class="video-library-panel">
+          <fieldset><legend>采集平台</legend><label><input type="checkbox" name="video-platform" value="douyin" checked> 抖音</label> <label><input type="checkbox" name="video-platform" value="channels" checked> 视频号</label> <label><input type="checkbox" name="video-platform" value="xiaohongshu" checked> 小红书</label></fieldset>
+          <label class="profile-field">关键词（每批最多3个，逗号分隔）<input id="video-keywords" value="公益,助残,盲道" maxlength="120"></label>
+          <div class="profile-grid"><label class="profile-field">排序方式<select id="video-sort"><option value="relative">相对账号表现（默认）</option><option value="lvs">完整学习价值分</option><option value="likes">点赞总量</option></select></label><label class="profile-field">最低点赞<select id="video-min-likes"><option value="0" selected>不限，保留小账号</option><option value="1000">1千赞以上</option><option value="10000">1万赞以上</option><option value="100000">10万赞以上</option></select></label></div>
+          <label class="video-promising-filter"><input id="video-promising" type="checkbox"> 只看相对表现较好或值得拆解的视频</label>
+          <details class="reference-note"><summary>怎么扣除大号优势？查看筛选公式</summary>
+            <p>初筛按“本条点赞 ÷（粉丝数 + 1000）”排序；加1000用于缓和极小账号的比例波动。1000赞以上且此比值≥10%标为相对表现较好，门槛是可验证的初始规则。</p>
+            <p>完整评分：R=播放量÷该账号近30条其他作品的播放中位数；X=播放量÷粉丝数；E=(0.4点赞+0.2评论+0.25分享+0.15收藏)÷播放量；Q=分享÷(点赞+1)。</p>
+            <p>LVS=100×[0.30P(R)+0.25P(E)+0.20P(Q)+0.15P(X)+0.10H]。P是本次同平台完整样本的百分位；至少5条才计算，少于20条提示样本较少。H由观看后填写可借鉴程度0–1和理由。</p>
+            <p>R≥3、LVS≥75且H≥0.6才标为值得拆解。播放量、近30条基线或分享数未公开时保持待补，初筛比值不冒充完整分。粉丝是当前数，不能还原发布时体量；公式权重是本工作台的初始规则，跨题材、时长和发布时间仍需人工核对。</p>
+          </details>
+          <div class="shoot-actions"><button type="button" id="video-search" class="button primary">搜索视频</button><button type="button" id="video-export" class="button secondary">导出视频与笔记</button></div>
+          <details class="reference-note"><summary>批量导入分享链接或已获授权的数据</summary><label class="profile-field">每行一个链接，或JSON数组<textarea id="video-links" rows="4" placeholder='粘贴作品分享链接；JSON可附 title、metrics、metricsSource'></textarea></label><button type="button" id="video-import" class="button secondary">导入候选</button></details>
+          <p id="video-status" role="status" class="field-description">搜索后自动核对作品点赞和账号粉丝，默认按相对表现排序，点封面直接看。没有公开的播放量和账号基线不会猜填；可在视频详情补充有来源的数据。小红书、视频号的页面内播放尚未接通。</p>
+          <section id="video-watch" class="video-watch" aria-labelledby="video-watch-title" hidden><div class="video-watch-heading"><h3 id="video-watch-title" tabindex="-1"></h3><button id="video-watch-close" type="button" class="button secondary">关闭播放</button></div><div id="video-player"></div><p id="video-playback-status" role="status">使用抖音原播放器；按播放键观看，可拖动进度、调音量或全屏。</p></section>
+          <p id="video-count"></p><details><summary>本次各平台检索结果</summary><div id="video-reports"></div></details><div id="video-results"></div>
+        </div>
+      </section>
+      <section class="shooting-section" id="shooting" data-view-panel="shooting" aria-labelledby="shooting-title">
+        <div class="section-header">
+          <div><h2 id="shooting-title">准备拍摄</h2></div>
+        </div>
+        <div class="shooting-workspace">
+          <form id="shooting-form" class="shooting-form" novalidate>
+            <ol class="shooting-steps" aria-label="拍摄准备进度"><li data-shoot-step="1" aria-current="step">01 了解这个人</li><li data-shoot-step="2">02 选择轻互动</li><li data-shoot-step="3">03 带上清单</li></ol>
+            <p id="generation-service" class="generation-service" role="status">连接中…</p>
+            <p id="shoot-restored" class="field-description" role="status" hidden></p>
+            <div id="training-draft-notice" class="training-draft-notice" hidden>
+              <p>旧训练案例草稿已保留，未带入本次拍摄。需要核对原进度时可下载留档。</p>
+              <button type="button" class="button secondary" id="download-training-draft">下载旧草稿留档</button>
+            </div>
+            <section id="shoot-profile" aria-labelledby="profile-title">
+              <h3 id="profile-title" tabindex="-1">人物资料</h3>
+              <details class="document-import"><summary>导入人物文档或图片</summary>
+                <div id="document-drop" class="document-drop"><label class="profile-field">拖入文件，或选择文件<input type="file" id="document-file" accept=".txt,.md,.doc,.docx,.pdf,.png,.jpg,.jpeg"></label><p class="field-description">TXT、DOC、DOCX、PDF、图片，8 MB以内。先在本机识别，再编辑本次人物资料；不会因导入就自动发送给模型。</p></div>
+                <p id="document-status" class="field-description" role="status"></p>
+                <div id="document-preview" hidden><p>保留本次人物的段落；家人和其他人的资料可取消。原文供核对，不自动推断兴趣、能力或授权。</p><div id="document-paragraphs"></div><label class="profile-field">带入的资料（可直接编辑与脱敏）<textarea id="document-review" rows="6"></textarea></label><p id="document-review-count" class="field-description"></p><p id="document-evidence" class="field-description"></p><button type="button" id="document-apply" class="button secondary">带入人物资料</button></div>
+              </details>
+              <div class="profile-grid">
+                <label class="profile-field">项目类型<select id="shoot-audience"><option value="student">助学 · 中小学生</option><option value="elder">助老</option><option value="disability">助残</option><option value="general">其他公益项目</option></select></label>
+                <label class="profile-field" id="project-name-field" hidden>项目名称（选填）<input id="shoot-projectName" maxlength="60" placeholder="例如：社区互助、乡村服务"></label>
+                <label class="profile-field">年龄与授权<select id="shoot-ageGroup"><option value="unknown">待确认</option><option value="minor">未成年人</option><option value="adult">成年人</option></select></label>
+                <label class="profile-field" id="stage-field">就读阶段<select id="shoot-stage"><option value="unknown">待确认</option><option value="primary">小学</option><option value="middle">初中</option><option value="high">高中</option></select></label>
+                <label class="profile-field">表达习惯<select id="shoot-temperament"><option value="unknown">待了解</option><option value="quiet">慢热</option><option value="outgoing">乐于表达</option></select></label>
+                <label class="profile-field">愿意分享的兴趣<select id="shoot-interest"><option value="unknown">按背景原文 / 待了解</option><option value="daily">日常生活</option><option value="drawing">画画</option><option value="sport">运动</option><option value="craft">手作 / 手艺</option><option value="music">音乐</option><option value="other">其他（请填写）</option></select></label>
+                <label class="profile-field">具体兴趣（选填）<input id="shoot-interestText" maxlength="120" autocomplete="off" placeholder="例如：编程、下棋、养花；也可写在背景中" aria-describedby="shoot-interest-status"></label>
+                <label class="profile-field">舒适的活动范围<select id="shoot-mobility"><option value="unknown">待确认</option><option value="free">可走动</option><option value="home">室内</option><option value="seated">坐姿</option></select></label>
+                <label class="profile-field">纸笔是否可用<select id="shoot-resources"><option value="unknown">待确认</option><option value="basic">暂不用纸笔</option><option value="paper">纸笔已确认</option></select></label>
+                <label class="profile-field">省份（选填）<input id="shoot-province" maxlength="20" autocomplete="off" placeholder="例如：云南"></label>
+                <label class="profile-field">已有前后记录<select id="shoot-history"><option value="none">暂无 / 待核实</option><option value="available">有记录</option></select></label>
+                <label class="profile-field profile-wide">现场条件、沟通与协助方式<textarea id="shoot-conditions" rows="3" maxlength="800" placeholder="写已知的场地、物品、活动范围和表达方式。例如：本人选择用文字交流；需要时先询问再协助，不移动辅助器具。未知的留待确认。"></textarea></label>
+                <label class="profile-field profile-wide">这个人的兴趣、生活与需要（已脱敏）<textarea id="shoot-background" rows="4" maxlength="1200" aria-describedby="shoot-error" placeholder="例如：喜欢画植物，常用铅笔，有旧画愿意分享；想了解画材是否顺手。写明已有物品、想拍的细节，不清楚的留待确认。"></textarea></label>
+              </div>
+              <p id="shoot-interest-status" class="field-description" role="status"></p>
+              <details id="shoot-document-source" hidden><summary>文档原文出处（仅本机核对）</summary><div id="shoot-document-evidence"></div></details>
+              <details class="reference-note"><summary>添加参考（选填）</summary><label class="profile-field">参考方法与出处<textarea id="shoot-reference" rows="3" maxlength="500" placeholder="参考方法、标题或链接"></textarea></label></details>
+              <label class="privacy-check"><input type="checkbox" id="shoot-privacy"><span id="shoot-privacy-label">资料已脱敏</span></label>
+              <p id="shoot-error" class="shoot-error" role="alert"></p>
+              <div class="shoot-actions"><button class="button primary" type="submit">匹配互动建议 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            </section>
+            <section id="shoot-interactions" hidden aria-labelledby="interactions-title">
+              <h3 id="interactions-title" tabindex="-1">选择互动方式</h3>
+              <p id="shoot-topic-summary" class="field-description"></p>
+              <p class="field-description">先选怎么聊、怎么拍，具体动作和镜头会按本次资料细化。</p>
+              <fieldset><legend class="sr-only">选择轻互动</legend><div id="shoot-choices"></div></fieldset>
+              <p id="shoot-api-error" class="shoot-error" role="alert"></p>
+              <p id="shoot-generating" class="field-description" role="status" hidden>正在根据本次资料生成清单，请稍候…</p>
+              <div class="shoot-actions"><button type="button" class="button secondary" id="shoot-back-profile">返回修改资料</button><button type="button" class="button primary" id="shoot-build">生成现场清单</button><button type="button" class="button secondary" id="shoot-local" hidden>使用本地规则清单</button><button type="button" class="button secondary" id="shoot-cancel" hidden>取消生成</button></div>
+            </section>
+            <section id="shoot-plan" hidden aria-labelledby="plan-title">
+              <h3 id="plan-title" tabindex="-1">现场清单</h3>
+              <div id="field-guide"></div>
+              <p id="shoot-count" role="status"></p>
+              <div class="shoot-actions"><button type="button" class="button secondary" id="shoot-back-interactions">返回换个互动</button><button type="button" class="button secondary" id="shoot-download">下载现场清单</button><button type="button" class="button primary" id="shoot-write">继续写文稿</button><button type="button" class="button primary" id="shoot-print">打印 / 存为 PDF</button></div>
+            </section>
+            <div class="shoot-savebar"><button type="button" class="button secondary" id="shoot-save">保存拍摄草稿</button><p id="shoot-status" role="status" aria-live="polite">未保存</p></div>
+          </form>
+          <aside class="shoot-aside" aria-label="本次拍摄准备提示">
+            <div class="shoot-note"><strong>本次准备</strong><p id="shoot-context">待填写</p></div>
+            <div class="shoot-note"><strong>试用示例（虚构）</strong><button type="button" class="button secondary" id="shoot-example-student">体验助学示例</button><button type="button" class="button secondary" id="shoot-example-elder">体验助老示例</button></div>
+            <a href="#shooting-help" class="button secondary">查看使用说明</a>
+          </aside>
+        </div>
+        <details id="shooting-help" class="shooting-help"><summary>使用说明</summary><ol><li>由机构先脱敏家庭资料，填写人物的兴趣和现场限制，再勾选人工核对。</li><li>查看三种互动及推荐理由，选一种对方愿意参与的活动；现场可用替代方式或停止。</li><li>下载文本清单或打印，按景别拍画面、留原声，逐项勾选；拍不到的留下缺口。</li><li>将镜头编号用于素材命名，向剪辑师说明已拍内容和待补项。人物事实、使用授权及最终成片由机构审核。</li><li>点击“保存拍摄草稿”后，可在相同浏览器和地址恢复。保存不是云备份，共用设备上可用下方按钮清除本机拍摄草稿。</li></ol><p>机构提供的家庭介绍用于训练参考和方法整理；本次拍摄请填写当前对象资料。虚构体验示例另行标注，视频样片及平台合规文档尚未分析。自动生成剪辑思路和标记可用素材留待后续接入。</p><div class="shoot-actions"><a class="button secondary" href="../docs/使用说明.md">完整使用说明</a><button type="button" class="button secondary" id="shoot-clear">清除本机拍摄草稿</button></div></details>
+      </section>
+      <section class="workflow-section writing-section" id="workflow" data-view-panel="workflow" aria-labelledby="workflow-title">
+        <header class="section-header"><div><p class="eyebrow">YOUR MATERIALS → YOUR STORY</p><h2 id="workflow-title">文稿创作</h2></div><p>沿用本次拍摄准备，整理实际素材，生成可以编辑使用的脚本或文案。</p></header>
+        <div class="writing-context" id="writing-context"><div><strong id="writing-context-title">还没有带入拍摄任务</strong><p id="writing-context-detail">可以带入本次资料与清单，也可以直接添加实际素材记录。</p></div><button type="button" class="button secondary" id="writing-import-current">带入当前拍摄任务</button><a class="button secondary" href="#shooting">返回拍摄准备</a></div>
+        <details class="writing-history" id="writing-context-source" hidden><summary>查看带入的人物资料与拍摄建议</summary><div id="writing-context-preview"></div></details>
+        <p id="writing-legacy-notice" class="field-description" hidden>旧演示草稿已保留，不会混入本次文稿。<button type="button" class="button secondary" id="writing-export-legacy">下载旧演示留档</button></p>
+        <details class="writing-history"><summary>查看以前的文稿</summary><div id="writing-history-list"></div></details>
+        <div class="writing-layout">
+          <form id="writing-form" class="writing-inputs" novalidate>
+            <h3>1. 选择写什么</h3>
+            <label class="profile-field">文稿类型<select id="writing-type"><option value="script">拍摄脚本 · 继续细化当前清单</option><option value="copy">宣传文案 · 根据实际素材写口播与字幕</option></select></label>
+            <p id="writing-mode-note" class="field-description"></p>
+            <label class="profile-field">标题或主题（选填）<input id="writing-title" maxlength="160" placeholder="留空由模型按本次内容拟定"></label>
+            <label class="profile-field">写作要求（选填）<textarea id="writing-brief" rows="3" maxlength="1200" placeholder="例如：60秒竖屏口播，语气自然，以本人观察到的细节为主。"></textarea></label>
+            <h3>2. 整理实际素材</h3>
+            <p class="field-description">填写已拍到的画面、可引用原声、采访或核实记录。清单里的“建议怎么拍”不会自动变成事实，已拍勾选也不代表获得授权。</p>
+            <div class="shoot-actions"><button type="button" class="button secondary" id="writing-add-material">添加素材记录</button><label class="button secondary writing-file-label">导入文字资料<input type="file" id="writing-file" accept=".txt,.md,.doc,.docx,.pdf" class="sr-only"></label></div>
+            <p id="writing-file-status" class="field-description" role="status">支持TXT、MD、DOC、DOCX、PDF（8 MB内）。音视频请填写文件名、时间点与实际内容。</p>
+            <div id="writing-materials"></div>
+            <label class="privacy-check"><input type="checkbox" id="writing-privacy"><span>本次资料已脱敏，同意将所选记录用于 AI 文稿生成</span></label>
+            <p id="writing-service" class="field-description" role="status">正在连接模型服务…</p>
+            <p id="writing-error" class="shoot-error" role="alert"></p>
+            <div class="shoot-actions"><button type="submit" class="button primary" id="writing-generate">生成 AI 文稿</button><button type="button" class="button secondary" id="writing-cancel" hidden>取消生成</button></div>
+          </form>
+          <section class="writing-output" aria-labelledby="writing-output-title">
+            <h3 id="writing-output-title" tabindex="-1">3. 编辑与核对文稿</h3>
+            <p id="writing-result-status" class="field-description" role="status">生成后，可逐段编辑、查看出处、保存和下载。</p>
+            <div id="writing-result"></div>
+            <div id="writing-review" hidden><p id="writing-gaps" class="writing-gaps"></p><label class="privacy-check"><input type="checkbox" id="writing-reviewed"><span>我已逐段核对事实、原声、隐私和使用范围</span></label></div>
+            <div class="shoot-actions"><button type="button" class="button secondary" id="writing-save">保存文稿草稿</button><button type="button" class="button secondary" id="writing-download" disabled>下载文稿与出处</button></div>
+            <p id="writing-save-status" class="field-description" role="status">草稿保存在当前浏览器。生成结果不会自动发送或发布。</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="details-section" data-view-panel="info" aria-labelledby="details-title">
+        <div class="section-header"><div><p class="eyebrow">WHY IT HELPS</p><h2 id="details-title">看起来舒服，也要真的有用。</h2></div></div>
+        <div class="details-grid">
+          <article class="detail-card"><span class="detail-index">A / 来源可查</span><h3>每段都有出处</h3><p>正文段落标注引用素材，审核时直接看到依据，不用来回翻文件夹。</p><div class="source-demo"><span>正文段落…</span><small class="source-chip"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>课堂特写照片</small></div></article>
+          <article class="detail-card"><span class="detail-index">B / 缺项会提醒</span><h3>缺口提前看见</h3><p>未授权素材置灰并说明原因；当前案例缺什么、为什么缺，进入同一个清单。</p><div class="status-demo" aria-label="素材状态示例"><span class="badge success">已授权</span><span class="badge warning">范围已确认</span><span class="badge danger">未授权</span></div></article>
+          <article class="detail-card"><span class="detail-index">C / 草稿可续写</span><h3>中途可以停下</h3><p>素材、方向、复核进度一起保存到本机，刷新后从上次停下的步骤继续。</p><div class="draft-demo"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>已保存 · 刷新后继续</span></div></article>
+        </div>
+      </section>
+
+      <section class="settings-section" id="settings" data-view-panel="settings" aria-labelledby="settings-title">
+        <header class="section-header"><div><p class="eyebrow">SETTINGS</p><h2 id="settings-title">设置</h2></div><p>选择配色，以及拍摄清单和文稿使用的大模型，偏好自动保存在当前浏览器。</p></header>
+        <div class="settings-grid">
+        <section class="palette-card" aria-labelledby="palette-title">
+          <div class="palette-heading"><span class="eyebrow">界面配色</span><span class="edition">01 / 03</span></div>
+          <h3 id="palette-title">暖色编辑部</h3>
+          <p id="theme-description">纸张般的底色，让内容与操作自然分开。</p>
+          <div class="swatches" aria-label="当前主题颜色">
+            <div><span class="swatch swatch-bg"></span><span>底色</span><code data-swatch="--ui-bg">#F7F4EC</code></div>
+            <div><span class="swatch swatch-primary"></span><span>主色</span><code data-swatch="--ui-primary">#245744</code></div>
+            <div><span class="swatch swatch-accent"></span><span>强调</span><code data-swatch="--ui-accent">#A5492F</code></div>
+            <div><span class="swatch swatch-text"></span><span>文字</span><code data-swatch="--ui-text">#233C31</code></div>
+          </div>
+          <div class="theme-controls" role="group" aria-label="选择界面配色">
+            <button type="button" data-theme="warm" aria-pressed="true">暖色编辑部</button>
+            <button type="button" data-theme="sage" aria-pressed="false">浅绿成长</button>
+            <button type="button" data-theme="ink" aria-pressed="false">深色创作</button>
+          </div>
+          <p class="settings-status" id="theme-save-status" role="status">点击配色即可应用。</p>
+        </section>
+        <section class="palette-card model-settings" id="model-settings" aria-labelledby="model-title">
+          <div class="palette-heading"><span class="eyebrow">清单与文稿生成</span><span class="edition">AI</span></div>
+          <h3 id="model-title">大模型</h3>
+          <p>选择下一次生成拍摄清单或文稿时使用的模型。已有结果会保留生成时的模型记录。</p>
+          <label class="model-field" for="model-select">使用模型<select id="model-select" disabled aria-describedby="model-status"><option value="">正在连接模型服务…</option></select></label>
+          <p class="settings-status" id="model-status" role="status">连接成功后可选择当前接口已配置的模型。</p>
+          <details class="model-help"><summary>添加模型或更换服务商</summary><p>模型需在当前服务商账户中可用。编辑本机 <code>.env</code>：用 <code>OPENAI_MODELS</code> 填写模型 ID，英文逗号分隔；<code>OPENAI_MODEL</code> 为默认值。更换服务商时一并调整 <code>OPENAI_BASE_URL</code> 和 <code>OPENAI_API_KEY</code>，然后重启服务。</p><p>配色和模型偏好只存于此浏览器；API 密钥由本机服务端读取。</p></details>
+        </section>
+        </div>
+      </section>
+
+      <section class="handoff" id="handoff" data-view-panel="info" aria-labelledby="handoff-title"><div><p class="eyebrow">TAKE IT INTO YOUR NEXT PROJECT</p><h2 id="handoff-title">下一次，从规则开始。</h2><p>先读设计规范，复用样式变量，再按真实任务搭建页面；页面优先服务“完成一件事”，而不是展示外观。</p></div><ol><li><span>01</span><div><strong>明确任务</strong><p>谁来用，完成什么，成功后看到什么。</p></div></li><li><span>02</span><div><strong>采用规范</strong><p>阅读 design-system / MASTER.md。</p></div></li><li><span>03</span><div><strong>实现与验证</strong><p>使用任务提示词，检查手机、键盘与操作反馈。</p></div></li></ol></section>
+      <footer class="page-footer" data-view-panel="settings"><span>北京杨帆基金会 / 内容生产工作台</span><span>2026.12 · 从观察中学习，在项目里验证。</span></footer>
+    </div>
+  </main>
+  <noscript><p class="noscript-note">请启用 JavaScript 以体验素材、方向和复核流程。设计规则仍可阅读。</p></noscript>
+</body>
+</html>

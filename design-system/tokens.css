@@ -1,0 +1,89 @@
+/* Based on the study; these are newly proposed values, not original source CSS. */
+:root,
+[data-ui-theme="warm"] {
+  color-scheme: light;
+  --ui-bg: #f7f4ec;
+  --ui-surface: #fffefa;
+  --ui-surface-soft: #ecefe6;
+  --ui-text: #233c31;
+  --ui-muted: #59675d;
+  --ui-primary: #245744;
+  --ui-on-primary: #ffffff;
+  --ui-accent: #a5492f;
+  --ui-on-accent: #ffffff;
+  --ui-border: #d9dcd1;
+  --ui-field-border: #7b877d;
+  --ui-focus: #216a4c;
+  --ui-success: #276145;
+  --ui-success-bg: #e7f1e9;
+  --ui-warning: #835416;
+  --ui-warning-bg: #fbf0da;
+  --ui-danger: #a13131;
+  --ui-danger-bg: #fbeaea;
+  --ui-shadow: 0 12px 32px rgb(35 60 49 / 12%);
+  --ui-font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ui-font-display: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --ui-space-16: 64px;
+  --ui-radius-control: 8px;
+  --ui-radius-card: 16px;
+  --ui-radius-panel: 24px;
+  --ui-content-max: 1200px;
+  --ui-control-min: 44px;
+  --ui-duration-fast: 160ms;
+  --ui-duration-normal: 220ms;
+  --ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-ui-theme="sage"] {
+  color-scheme: light;
+  --ui-bg: #f1f5ed;
+  --ui-surface: #fefff9;
+  --ui-surface-soft: #e4ecdf;
+  --ui-text: #253c2e;
+  --ui-muted: #536851;
+  --ui-primary: #366044;
+  --ui-on-primary: #ffffff;
+  --ui-accent: #815426;
+  --ui-on-accent: #ffffff;
+  --ui-border: #d3ddcd;
+  --ui-field-border: #7b8977;
+  --ui-focus: #335f42;
+}
+
+[data-ui-theme="ink"] {
+  color-scheme: dark;
+  --ui-bg: #10181c;
+  --ui-surface: #19252b;
+  --ui-surface-soft: #223239;
+  --ui-text: #edf3ee;
+  --ui-muted: #abbab3;
+  --ui-primary: #a8c3ff;
+  --ui-on-primary: #16284a;
+  --ui-accent: #f0b394;
+  --ui-on-accent: #352218;
+  --ui-border: #3b4b54;
+  --ui-field-border: #798e98;
+  --ui-focus: #bdd0ff;
+  --ui-success: #a8dab4;
+  --ui-success-bg: #18392b;
+  --ui-warning: #f0cf8e;
+  --ui-warning-bg: #3c301e;
+  --ui-danger: #ffb1ad;
+  --ui-danger-bg: #482b2d;
+  --ui-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-ui-theme] {
+    --ui-duration-fast: 0ms;
+    --ui-duration-normal: 0ms;
+  }
+}

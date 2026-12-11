@@ -1,0 +1,6 @@
+.app-offline #todos,.app-offline #workflow,.app-offline .details-section,.app-offline #handoff,
+.app-offline #video-library,.app-offline .document-import { display:none; }
+.app-offline .topbar nav { gap:12px; }
+.app-offline .hero h1 { font-size:36px; }
+.app-offline .shooting-section { padding-top:24px; }
+.app-offline .page-footer { margin-top:32px; }

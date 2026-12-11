@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'cn.woaiyrb.weiguang'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'cn.woaiyrb.weiguang'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0-offline'
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets { main.assets.srcDir layout.buildDirectory.dir('generated/offline-assets') }
+}
+
+tasks.register('bundleOfflineWeb', Exec) {
+    workingDir rootProject.projectDir.parentFile
+    commandLine 'node', 'scripts/bundle-android.cjs'
+    inputs.files(fileTree('../examples') { exclude '*.log' }, file('../design-system/tokens.css'), file('../scripts/bundle-android.cjs'))
+    outputs.dir layout.buildDirectory.dir('generated/offline-assets')
+}
+tasks.named('preBuild').configure { dependsOn 'bundleOfflineWeb' }

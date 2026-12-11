@@ -1,0 +1,16 @@
+{
+  "name": "weiguang-shooting-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "公益拍摄指导工作台",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

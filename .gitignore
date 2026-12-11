@@ -1,0 +1,15 @@
+output/
+.playwright/
+browser-profile/
+node_modules/
+.env
+.env.*
+!.env.example
+.playwright-cli/
+examples/cases.local.js
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+*signing.properties

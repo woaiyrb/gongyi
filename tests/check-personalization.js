@@ -1,0 +1,101 @@
+async (page) => {
+  const checks = [];
+  const errors = [];
+  const check = (value, name) => { if (!value) throw new Error(name); checks.push(name); };
+  const key = 'weiguang-shooting-current-v2';
+  page.setDefaultTimeout(12000);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const add = window.addEventListener.bind(window);
+    window.addEventListener = (type, ...args) => { if (type !== 'beforeunload') add(type, ...args); };
+  });
+  await page.route('**/api/health', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,modelConfigured:true,model:'test-model',csrfToken:'test-token'})}));
+  await page.goto('http://127.0.0.1:8787/examples/index.html#shooting');
+  const initial = await page.evaluate(key => localStorage.getItem(key), key);
+  let calls = 0;
+  let mode = 'valid';
+  let received;
+  await page.route('**/api/plans', async route => {
+    calls++;
+    received = route.request().postDataJSON();
+    const plan = await page.evaluate(input => ShootingGuide.buildPlan(input.profile, input.activityId), received);
+    plan.title = '植物铅笔画：叶脉与手的拍摄';
+    plan.materials = ['向本人确认：一张愿意分享的植物铅笔画，拍叶脉细节。', '志愿者携带：手机，无支架时手肘靠桌；<b>不摆拍</b>。', '帮扶待核实：纸笔是否顺手，所需规格数量待问。'];
+    plan.shots[2].action = '从纸面侧上方拍本人指认的叶脉线条，稳定8秒，不挡住画面光线。';
+    plan.activity.questions = ['“叶脉的线你是怎么画的？”', '“哪支铅笔用着最顺手？”'];
+    if (mode === 'missing') delete plan.materials;
+    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({plan,generation:{mode:'ai',model:'test-model'}})});
+  });
+  try {
+    await page.evaluate(key => localStorage.setItem(key, 'null'), key);
+    await page.reload();
+    await page.locator('#shoot-stage').selectOption('primary');
+    await page.locator('#shoot-mobility').selectOption('home');
+    await page.locator('#shoot-resources').selectOption('paper');
+    await page.locator('#shoot-conditions').fill('有铅笔、旧画和小桌子，没有彩笔；只能室内拍，没有支架。');
+    await page.locator('#shoot-background').fill('虚构测试：孩子喜欢画植物，常用铅笔，愿意讲叶脉的画法。');
+    await page.locator('#shoot-privacy').check();
+    await page.locator('#shooting-form button[type="submit"]').click();
+    check(await page.locator('[name="shoot-activity"]:checked').inputValue() === 'future-portrait', '只填背景也能匹配绘画');
+    check((await page.locator('#shoot-topic-summary').innerText()).includes('从背景里记下'), '背景兴趣的依据在顶部可见');
+    mode = 'missing';
+    await page.locator('#shoot-build').click();
+    await page.locator('#shoot-api-error').filter({hasText:'清单不完整'}).waitFor();
+    check(await page.locator('#shoot-interactions').isVisible(), '新生成结果缺准备项不进入清单');
+    mode = 'valid';
+    await page.locator('#shoot-build').click();
+    await page.locator('#shoot-plan').waitFor({state:'visible'});
+    check(received.profile.interest === 'unknown' && received.profile.background.includes('叶脉'), '原始背景完整送入请求，兴趣选项不被静默改写');
+    check(received.profile.conditions.includes('没有彩笔') && received.profile.conditions.includes('没有支架'), '自定义现场条件完整进入AI请求');
+    const materials = page.locator('.guide-section').filter({has:page.getByRole('heading',{name:'要带什么、还缺什么',exact:true})});
+    check((await materials.innerText()).includes('植物铅笔画'), '模型准备物品实际显示');
+    check(await page.locator('#field-guide b').count() === 0 && (await materials.innerText()).includes('<b>不摆拍</b>'), '准备项按文字转义');
+    check((await page.locator('.shot-card').nth(2).innerText()).includes('叶脉线条'), '模型的具体镜头实际显示');
+    check((await page.locator('#field-guide').innerText()).includes('哪支铅笔'), '模型的具体追问实际显示');
+    await page.locator('[name="shoot-shot"][value="detail"]').check();
+    await page.locator('[data-shot-note="detail"]').fill('TEST_PLANT_03.mp4；叶脉细节可用。');
+    await page.locator('#shoot-save').click();
+    const countBeforeReload = calls;
+    await page.reload();
+    await page.locator('#shoot-plan').waitFor({state:'visible'});
+    check((await page.locator('#field-guide').innerText()).includes('植物铅笔画') && calls === countBeforeReload, '保存刷新保留具体内容且不重复调用AI');
+    check(await page.locator('[name="shoot-shot"][value="detail"]').isChecked(), '个性化镜头已拍状态保留');
+    check((await page.locator('#shoot-conditions').inputValue()).includes('没有彩笔'), '自定义条件随草稿恢复');
+    const downloading = page.waitForEvent('download');
+    await page.locator('#shoot-download').click();
+    const download = await downloading;
+    await download.saveAs('output/playwright/personalized-guide.txt');
+    const stream = await download.createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    const text = Buffer.concat(chunks).toString('utf8');
+    check(text.includes('要带什么、还缺什么') && text.includes('植物铅笔画') && text.includes('叶脉线条') && text.includes('TEST_PLANT_03'), '实际下载包含准备物品、具体镜头和备注');
+    check(text.includes('现场自定义条件') && text.includes('没有支架'), '下载保留自定义条件');
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator('#shoot-print').click();
+    await page.emulateMedia({media:'print'});
+    check(await materials.isVisible(), '打印保留准备物品');
+    await page.emulateMedia({media:'screen'});
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    for (const width of [375,768,1440]) {
+      await page.setViewportSize({width,height:900});
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}个性化清单无横向溢出`);
+    }
+    await materials.scrollIntoViewIfNeeded();
+    await page.screenshot({path:'output/playwright/personalized-desktop.png'});
+    await page.setViewportSize({width:375,height:900});
+    await materials.scrollIntoViewIfNeeded();
+    await page.screenshot({path:'output/playwright/personalized-mobile.png'});
+    await page.evaluate(key => { const draft=JSON.parse(localStorage.getItem(key)); delete draft.generatedPlan.materials; delete draft.profile.conditions; const signature=JSON.parse(draft.planKey); delete signature.profile.conditions; draft.planKey=JSON.stringify(signature); localStorage.setItem(key,JSON.stringify(draft)); }, key);
+    await page.reload();
+    await page.locator('#shoot-plan').waitFor({state:'visible'});
+    check((await page.locator('#field-guide').innerText()).includes('叶脉线条') && calls === countBeforeReload, '旧版无自定义条件和准备项的AI草稿仍可恢复');
+    check(errors.length === 0, '个性化流程无脚本异常');
+    return {passed:checks.length,checks};
+  } finally {
+    await page.unroute('**/api/plans');
+    await page.unroute('**/api/health');
+    await page.evaluate(({key,initial}) => { if(initial === null) localStorage.removeItem(key); else localStorage.setItem(key,initial); }, {key,initial});
+    await page.reload();
+  }
+}
