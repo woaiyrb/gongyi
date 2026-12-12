@@ -1,4 +1,5 @@
 output/
+__pycache__/
 .playwright/
 browser-profile/
 node_modules/
